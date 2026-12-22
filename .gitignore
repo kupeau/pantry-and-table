@@ -1,0 +1,21 @@
+﻿# Private recipe data
+backups/
+photos/
+personal/
+pantry-table-backup-*.json
+
+# Dependencies and environment files
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Temporary files and test results
+*.log
+*.tmp
+test-results/
+playwright-report/
+
+# Windows system files
+Thumbs.db
+desktop.ini

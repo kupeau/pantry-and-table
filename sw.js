@@ -1,0 +1,5 @@
+const CACHE='pantry-table-v0.1.0';
+const FILES=['./','./index.html','./style.css','./seed.js','./engine.js','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./originals/creamy-chicken-mushrooms.html','./originals/italian-roasted-carrots.html','./originals/italian-crispy-potatoes.html','./originals/mayak-eggs.html','./originals/sweet-chilli-chicken-tenders.html'];
+self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)))});
+self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pantry-table-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',event=>{const req=event.request;if(req.method!=='GET'||new URL(req.url).origin!==self.location.origin)return;event.respondWith((async()=>{const c=await caches.open(CACHE),hit=await c.match(req,{ignoreSearch:true});if(hit)return hit;try{return await fetch(req)}catch(e){if(req.mode==='navigate')return await c.match('./index.html');throw e}})())});

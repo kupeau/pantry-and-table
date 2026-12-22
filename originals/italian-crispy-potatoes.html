@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Extra-crispy Italian roast potatoes</title>
+<style>
+:root{color-scheme:light;--ink:#29291f;--muted:#666558;--paper:#faf7ef;--green:#435b39;--line:#e2ded1;--gold:#f0e4bf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:920px;margin:auto;padding:32px 24px 48px}
+header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:24px}
+h1{font:700 clamp(2rem,5vw,3.15rem)/1.08 Georgia,serif;margin:0 0 14px;letter-spacing:-.035em}
+h2{font:700 1.6rem/1.2 Georgia,serif;margin:0 0 14px}
+p{margin:0 0 12px}.meta{color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 24px}
+.controls{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 3px 16px #30250608;margin-bottom:24px}
+.weight{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+output{font-size:1.7rem;font-weight:750;color:var(--green);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:38px;accent-color:var(--green);cursor:pointer;margin:8px 0 0}
+.bounds{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+.fat-row{margin-top:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,button{font:inherit;color:inherit;border:1px solid #aaa99a;border-radius:8px;padding:9px 12px;background:#fff}
+button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #8ca078;outline-offset:3px}
+.actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.actions button:first-child{background:var(--green);color:white;border-color:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:30px}
+table{border-collapse:collapse;width:100%}td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums;padding-left:8px}
+small,.note{color:var(--muted);font-size:.88rem}.note{margin-top:13px}
+ol{list-style:none;padding:0;margin:0;counter-reset:step}li{counter-increment:step;position:relative;padding:0 0 18px 39px}li:before{content:counter(step);position:absolute;left:0;top:0;background:var(--green);color:white;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;font-weight:bold;font-size:.85rem}li strong{display:block;margin-bottom:3px}li p{margin:0}
+.tip{background:var(--gold);border-radius:12px;padding:16px;margin:0 0 20px}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-top:18px;font-size:.88rem;color:var(--muted)}
+a{color:var(--green)}
+[hidden]{display:none!important}
+@media(max-width:640px){main{padding:24px 16px}.layout{grid-template-columns:1fr;gap:28px}.controls{padding:17px}}
+@media print{body{background:white;font-size:11pt}main{max-width:none;padding:0}.controls{box-shadow:none;padding:10px;margin-bottom:18px}.layout{gap:24px}.actions,input[type=range],.bounds{display:none}.fat-row select{border:0;padding:0}li,.tip,tr{break-inside:avoid}header{margin-bottom:12px}h1{font-size:28pt}h2{font-size:18pt}}
+</style>
+</head>
+<body><main>
+<header>
+<h1>Extra-crispy Italian<br>roast potatoes</h1>
+<div class="meta"><span>Prep: 20–25 min</span><span>Roast: 40–45 min</span><span>210°C fan / 230°C conventional</span></div>
+</header>
+<section class="controls" aria-label="Adjust recipe">
+<div class="weight"><label for="potatoes"><strong>Potato weight</strong></label><output id="weight" for="potatoes" aria-live="polite">1.25 kg</output></div>
+<input id="potatoes" type="range" min="250" max="3000" step="50" value="1250">
+<div class="bounds"><span>250 g</span><span>3 kg</span></div>
+<p id="servings" class="note">Approximately 4 side servings</p>
+<div class="fat-row"><label for="fat"><strong>Cooking fat</strong></label><select id="fat"><option value="mix" selected>Olive oil + beef tallow</option><option value="olive">Olive oil only</option><option value="tallow">Beef tallow only</option></select></div>
+<div class="actions"><button id="print" type="button">Print recipe</button><button id="reset" type="button">Reset to 1.25 kg</button></div>
+</section>
+<div class="layout">
+<section>
+<h2>Ingredients</h2>
+<table aria-label="Scaled ingredients"><tbody>
+<tr><td>Potatoes<br><small>Sebago or Yukon Gold</small></td><td id="potatoAmount">1.25 kg</td></tr>
+<tr id="oilRow"><td>Olive oil</td><td id="oilAmount">45 ml</td></tr>
+<tr id="tallowRow"><td>Beef tallow</td><td id="tallowAmount">15 g</td></tr>
+<tr><td>Garlic cloves</td><td id="garlicAmount">4–5</td></tr>
+<tr><td>Rosemary sprigs</td><td id="rosemaryAmount">2–3</td></tr>
+<tr><td>Water for boiling</td><td id="waterAmount">2 L</td></tr>
+<tr><td>Salt for boiling</td><td id="saltAmount">30 ml</td></tr>
+<tr><td>Bicarbonate of soda <small>(optional)</small></td><td id="sodaAmount">½ tsp</td></tr>
+<tr><td>Salt and black pepper</td><td>To taste</td></tr>
+</tbody></table>
+<p class="note">Use enough boiling water to cover the potatoes; the listed amounts preserve the original water-to-salt ratio. Australian tablespoons hold 20 ml, so use the millilitre measurements for accuracy. Garlic and rosemary quantities are approximate.</p>
+</section>
+<section>
+<h2>Method</h2>
+<div class="tip"><strong>The secret:</strong> parboil, steam-dry and shake the potatoes to create a rough, fluffy coating that turns crisp in the oven.</div>
+<ol>
+<li><strong>Preheat the oven</strong><p>Heat to 210°C fan-forced or 230°C conventional for at least 20 minutes, with a heavy metal baking tray inside.</p></li>
+<li><strong>Prepare and parboil</strong><p>Peel the potatoes and cut into irregular 5 cm chunks. Put in cold water with the boiling salt and optional bicarb. Bring to a boil, then cook for about 10 minutes, until the outside softens but the chunks hold their shape.</p></li>
+<li><strong>Drain and shake</strong><p>Drain, let steam escape for 2–3 minutes, then return to the empty pot. Secure the lid and shake for about 10 seconds to roughen the surfaces.</p></li>
+<li><strong>Coat with fat</strong><p id="fatStep">Melt the beef tallow, mix with olive oil, and gently toss with the potatoes. Carefully transfer to the hot tray, leaving space between each piece.</p></li>
+<li><strong>Roast and turn</strong><p>Roast undisturbed for 25 minutes. Turn once the undersides release easily; if they stick, wait another 5 minutes. Swap dark and pale pieces, rotate the tray, and swap shelves if using two trays.</p></li>
+<li><strong>Add aromatics</strong><p>With about 10 minutes left, add lightly crushed, unpeeled garlic and rosemary. Toss gently and roast until deeply golden and crisp.</p></li>
+<li><strong>Serve immediately</strong><p>Season with salt and pepper. Keep uncovered so trapped steam does not soften the crust.</p></li>
+</ol>
+<p class="note"><strong>Large batches:</strong> use extra trays rather than crowding the potatoes. Cooking times are approximate and do not scale with weight.</p>
+</section></div>
+<footer>Based on <a href="https://www.youtube.com/watch?v=SHLm0btd4WQ" target="_blank" rel="noopener">Aldo Bellini’s original recipe</a>. The olive oil + tallow ratio and all-tallow alternative are suggested adaptations. This recipe works offline; only the source link needs internet.</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const fmt = (n, digits=1) => Number(n.toFixed(digits)).toString();
+const weightText = n => n >= 1000 ? fmt(n/1000,2)+" kg" : n+" g";
+function wholeRange(lo,hi,factor){
+ const a=Math.max(1,Math.round(lo*factor)), b=Math.max(a,Math.round(hi*factor));
+ return a===b ? String(a) : a+"–"+b;
+}
+function update(){
+ const grams=Number($("potatoes").value), f=grams/1250, fat=$("fat").value;
+ $("weight").textContent=$("potatoAmount").textContent=weightText(grams);
+ const servings=Math.max(1,Math.round(4*f));
+ $("servings").textContent="Approximately "+servings+" side serving"+(servings===1?"":"s");
+ $("oilRow").hidden=fat==="tallow"; $("tallowRow").hidden=fat==="olive";
+ $("oilAmount").textContent=fmt((fat==="mix"?45:60)*f)+" ml";
+ $("tallowAmount").textContent=fmt((fat==="mix"?15:60)*f)+" g";
+ $("garlicAmount").textContent=wholeRange(4,5,f);
+ $("rosemaryAmount").textContent=wholeRange(2,3,f);
+ $("waterAmount").textContent=fmt(2*f,2)+" L";
+ $("saltAmount").textContent=fmt(30*f)+" ml";
+ $("sodaAmount").textContent=(grams===1250?"½":fmt(.5*f,2))+" tsp";
+ const intro={mix:"Melt the beef tallow, mix with olive oil, and gently toss with the potatoes.",olive:"Gently toss the potatoes with olive oil.",tallow:"Melt the beef tallow and gently toss with the potatoes."};
+ $("fatStep").textContent=intro[fat]+" Carefully transfer to the hot tray, leaving space between each piece.";
+}
+$("potatoes").addEventListener("input",update);
+$("fat").addEventListener("change",update);
+$("reset").addEventListener("click",()=>{$("potatoes").value=1250;$("fat").value="mix";update();});
+$("print").addEventListener("click",()=>window.print());
+update();
+</script></body></html>

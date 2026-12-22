@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creamy Chicken &amp; Mushrooms</title>
+<style>
+:root{color-scheme:light;--ink:#29332b;--muted:#617065;--paper:#fffdf8;--line:#e7e4d9;--green:#365c43;--soft:#edf2e9}
+*{box-sizing:border-box}body{margin:0;background:#f4f1e9;color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:770px;margin:0 auto;padding:30px 18px 45px}header{padding:12px 0 22px}h1{font-family:Georgia,serif;font-size:clamp(32px,6vw,48px);font-weight:normal;line-height:1.07;letter-spacing:-.035em;margin:0 0 12px}h2{font-family:Georgia,serif;font-size:25px;font-weight:normal;margin:0 0 14px}p{margin:0 0 12px}.muted{color:var(--muted)}.panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:16px}.control{background:var(--soft);border-color:#dce5d7}.between{display:flex;justify-content:space-between;align-items:center;gap:12px}.amount{display:flex;align-items:baseline;gap:8px}.amount output{font-size:38px;line-height:1;font-weight:650;color:var(--green);font-variant-numeric:tabular-nums}.slider{width:100%;height:32px;accent-color:var(--green);cursor:pointer;margin:15px 0 0}.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}button{font:inherit;border:1px solid #bdc9ba;color:var(--green);background:transparent;border-radius:8px;padding:7px 13px;cursor:pointer}button:hover{background:var(--soft)}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #8a9d6e;outline-offset:4px}.options{border-top:1px solid #d7dfd1;margin-top:16px;padding-top:13px;display:flex;align-items:center;gap:9px}input[type=checkbox]{width:19px;height:19px;accent-color:var(--green);flex:none;cursor:pointer}.ingredient{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:11px 0;cursor:pointer}.ingredient:first-child{border-top:none}.ingredient span{flex:1}.ingredient strong{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}.ingredient:has(input:checked) span,.ingredient:has(input:checked) strong{text-decoration:line-through;color:var(--muted)}.steps{list-style:none;padding:0;margin:0;counter-reset:step}.steps li{counter-increment:step;position:relative;padding:0 0 19px 42px}.steps li+li{padding-top:3px}.steps li:last-child{padding-bottom:0}.steps li:before{content:counter(step);position:absolute;left:0;top:0;border-radius:50%;width:30px;height:30px;background:var(--soft);color:var(--green);display:grid;place-items:center;font-weight:650}.steps strong{display:block;margin-bottom:4px}.steps p{margin:0}.note{font-size:14px;color:var(--muted);margin:10px 0 0}.tip{border-left:3px solid #9aab85;padding-left:13px;margin:20px 0 0}footer{font-size:13px;color:var(--muted);padding:4px 2px}a{color:var(--green)}@media(max-width:420px){main{padding:16px 10px 35px}.panel{padding:16px}.ingredient{gap:8px}.ingredient strong{font-size:15px}}@media print{body{background:white}main{max-width:none;padding:0}.slider,.scale,button,.options,input[type=checkbox]{display:none}.panel{break-inside:avoid;border-color:#ccc}.ingredient{cursor:default}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Creamy Chicken &amp; Mushrooms</h1>
+<p class="muted">One pan · No flour · Rich mushroom cream sauce</p>
+</header>
+<section class="panel control" aria-labelledby="quantity-title">
+<div class="between"><label id="quantity-title" for="thighs"><strong>Chicken thighs</strong></label><button id="reset" type="button">Reset to 6</button></div>
+<div class="amount"><output id="count" for="thighs">6</output><span>pieces</span></div>
+<input class="slider" id="thighs" type="range" min="2" max="20" step="1" value="6" aria-label="Number of chicken thighs">
+<div class="scale"><span>2</span><span>11</span><span>20</span></div>
+<label class="options"><input type="checkbox" id="noWine"> Make it without wine</label>
+</section>
+<section class="panel">
+<div class="between"><h2>Ingredients</h2><button type="button" id="clear">Uncheck all</button></div>
+<div id="ingredients" aria-live="polite">
+<label class="ingredient"><input type="checkbox"><span>Chicken thighs (skin-on or skinless)</span><strong id="chickenQty">6 pcs</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Mushrooms</span><strong id="mushrooms">285 g</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Olive oil</span><strong id="oil">15 ml</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Butter</span><strong id="butter">20 g</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Shallot</span><strong id="shallot">1</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Garlic</span><strong id="garlic">3 cloves</strong></label>
+<label class="ingredient" id="wineRow"><input type="checkbox"><span>Dry white wine</span><strong id="wine">160 ml</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Chicken stock</span><strong id="stock">240 ml</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Full-fat thickened cream</span><strong id="cream">240 ml</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Fresh parsley</span><strong id="parsley">2 tbsp</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Salt</span><strong>To taste</strong></label>
+<label class="ingredient"><input type="checkbox"><span>Lemon juice or grated Parmesan (optional)</span><strong>To taste</strong></label>
+</div>
+<p class="note">Quantities scale from 6 thighs. Adjust the salt and optional finishing ingredients to taste.</p>
+</section>
+<section class="panel">
+<h2>Method</h2>
+<ol class="steps">
+<li><strong>Prepare the chicken</strong><p>Pat the thighs dry, then season with salt on both sides. If time allows, refrigerate for 30 minutes.</p></li>
+<li><strong>Sear until golden</strong><p>Heat the olive oil in a large frying pan over medium-high heat. Sear the thighs skin-side down (or presentation-side down if skinless) until the surface is golden, about 6–8 minutes for skin-on thighs. Remove to a plate, leaving the browned residue and rendered fat in the pan. The chicken is not yet cooked through.</p></li>
+<li><strong>Brown the mushrooms</strong><p>Slice half the mushrooms thickly and chop the other half finely. Add butter and cook the mushrooms in the hot pan until their moisture evaporates and they brown.</p></li>
+<li><strong>Add the aromatics</strong><p>Add the sliced shallot and cook until softened. Stir in minced garlic for the final 30–60 seconds.</p></li>
+<li><strong>Deglaze the pan</strong><p id="deglaze">Add the wine, scrape up the browned bits with a wooden spoon, and bubble for 1–2 minutes.</p></li>
+<li><strong>Finish in the cream sauce</strong><p>Reduce the heat to low. Add the remaining chicken stock and thickened cream. Return the thighs browned-side up. Simmer gently, uncovered, until the chicken is fully cooked and the sauce coats the back of a spoon. Bone-in thighs may take longer than boneless.</p></li>
+<li><strong>Taste, rest and serve</strong><p id="finish">Remove from the heat and rest for a few minutes. Taste and adjust salt. Add lemon juice or grated Parmesan if desired, then scatter over the parsley.</p></li>
+</ol>
+<p class="tip"><strong>For larger batches:</strong> sear chicken and brown mushrooms in batches to avoid crowding. Use a wide pan or split the final simmer between pans. Cooking time does not scale directly with the number of thighs.</p>
+<p class="tip"><strong>Keep the sauce silky:</strong> a gentle simmer is enough. No flour is needed.</p>
+</section>
+<footer>
+<p>Recipe based on the supplied transcript of <a href="https://www.youtube.com/watch?v=wOEnsoRSumQ">the original video</a>. Oil, butter and parsley amounts are practical estimates; the original recipe used 5–6 thighs, standardised here to 6. Metric liquid volumes are approximate.</p>
+</footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const slider = $('thighs');
+const noWine = $('noWine');
+const fmt = n => Number(n.toFixed(1)).toLocaleString('en-AU');
+const round = (n, step=1) => Math.round(n/step)*step;
+function quantities(n, alcoholFree) {
+  const f = n/6;
+  return {
+    chickenQty: n + ' pcs',
+    mushrooms: round(285*f, 5) + ' g',
+    oil: round(15*f) + ' ml',
+    butter: round(20*f) + ' g',
+    shallot: fmt(f),
+    garlic: fmt(3*f) + ' cloves',
+    wine: round(160*f) + ' ml',
+    stock: round((alcoholFree ? 400 : 240)*f) + ' ml',
+    cream: round(240*f) + ' ml',
+    parsley: fmt(2*f) + ' tbsp'
+  };
+}
+function update() {
+  const n = Number(slider.value), alcoholFree = noWine.checked;
+  $('count').textContent = n;
+  const q = quantities(n, alcoholFree);
+  Object.entries(q).forEach(([id, value]) => $(id).textContent = value);
+  $('wineRow').style.display = alcoholFree ? 'none' : 'flex';
+  $('deglaze').textContent = alcoholFree
+    ? 'Use about ' + round(160*n/6) + ' ml of the measured chicken stock to loosen and scrape up the browned bits. Bubble for 1–2 minutes, keeping the rest of the stock for the next step.'
+    : 'Add the wine, scrape up the browned bits with a wooden spoon, and bubble for 1–2 minutes.';
+  $('finish').textContent = alcoholFree
+    ? 'Remove from the heat and rest for a few minutes. Taste and adjust salt. Add a squeeze of lemon juice for brightness, then scatter over the parsley.'
+    : 'Remove from the heat and rest for a few minutes. Taste and adjust salt. Add lemon juice or grated Parmesan if desired, then scatter over the parsley.';
+  slider.setAttribute('aria-valuetext', n + ' chicken thighs');
+}
+slider.addEventListener('input', update);
+noWine.addEventListener('change', update);
+$('reset').addEventListener('click', () => {slider.value = '6';update();});
+$('clear').addEventListener('click', () => document.querySelectorAll('#ingredients input').forEach(el => el.checked=false));
+update();
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crispy Sweet Chilli Chicken Tenders</title>
+<style>
+:root{color-scheme:light;--paper:#fffdf8;--ink:#27251f;--muted:#665e52;--line:#e8dfd1;--accent:#9a4027;--soft:#f8e9dc}
+*{box-sizing:border-box}body{margin:0;background:#eee9df;color:var(--ink);font:16px/1.6 system-ui,-apple-system,sans-serif}main{max-width:980px;margin:24px auto;padding:clamp(18px,4vw,48px);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 40px #3626170d}
+header{border-bottom:1px solid var(--line);padding-bottom:22px}h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.3rem);line-height:1.08;margin:0 0 12px;color:#352b22;letter-spacing:-.035em}p{margin:0 0 10px}.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--muted);font-size:.9rem}.scale{background:var(--soft);padding:20px;border-radius:14px;margin:24px 0}.scale label{font-weight:700}.scale-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.number{display:flex;align-items:center;gap:8px}input[type=number]{width:85px;border:1px solid #bba995;border-radius:8px;background:#fff;padding:9px;font:inherit;font-size:1.25rem;font-weight:700;color:var(--ink)}input[type=range]{width:100%;accent-color:var(--accent);margin:16px 0 4px;cursor:pointer;min-height:28px}.limits{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}.control-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.control-foot p{margin:0;color:#543b2b}button{border:1px solid #aa725a;color:#78341f;background:transparent;border-radius:8px;padding:8px 14px;font:inherit;font-weight:650;cursor:pointer}button:hover{background:#fff5ed}button:focus-visible,input:focus-visible{outline:3px solid #bf714b;outline-offset:3px}
+.recipe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:clamp(22px,4vw,44px)}h2{font-family:Georgia,serif;font-size:1.7rem;margin:0 0 14px;line-height:1.2}h3{font-size:1rem;margin:0 0 6px;color:var(--accent)}.ingredient-group{margin:0 0 18px}.ingredient-group ul{list-style:none;padding:0;margin:0}.ingredient-group li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #eee8de;font-size:.96rem}.quantity{font-weight:650;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.steps{list-style:none;padding:0;margin:0;counter-reset:step}.steps li{position:relative;padding:0 0 19px 40px;counter-increment:step}.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:27px;height:27px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:bold;text-align:center;line-height:27px}.steps strong{display:block;margin-bottom:3px}.note{padding:13px 15px;border-left:3px solid var(--accent);background:#f9f3e9;font-size:.9rem;color:#51483b;margin-bottom:12px}.note strong{color:var(--ink)}footer{border-top:1px solid var(--line);padding-top:15px;margin-top:20px;color:var(--muted);font-size:.85rem}a{color:var(--accent)}.footer-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}@media(max-width:680px){main{margin:0;border-radius:0;border:0}.recipe{grid-template-columns:1fr}.scale{padding:16px}}@media print{body,main{background:white;margin:0;box-shadow:none;border:0}main{max-width:none;padding:0}button,input[type=range],.limits,.number{display:none}.recipe{grid-template-columns:1fr 1fr;gap:24px}.scale{padding:8px;margin:12px 0}.ingredient-group,.steps li{break-inside:avoid}footer{font-size:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Crispy Sweet Chilli<br>Chicken Tenders</h1>
+<p>Juicy chicken thighs, crunchy double coating and sweet chilli honey.</p>
+<div class="meta"><span>Marinate: overnight</span><span>Oil: 180°C</span><span>Chicken centre: 75°C</span></div>
+</header>
+<section class="scale" aria-label="Recipe quantity">
+<div class="scale-head"><label for="thigh-slider">Boneless chicken thighs</label><div class="number"><label for="thigh-number">Count</label><input id="thigh-number" type="number" min="2" max="20" step="1" value="12" inputmode="numeric"></div></div>
+<input id="thigh-slider" aria-label="Number of boneless chicken thighs" type="range" min="2" max="20" step="1" value="12">
+<div class="limits"><span>2 thighs</span><span>20 thighs</span></div>
+<div class="control-foot"><p id="yield" aria-live="polite">12 thighs · 24 tenders · about 4 servings</p><button id="reset" type="button">Reset to 12</button></div>
+</section>
+<div class="recipe">
+<section aria-labelledby="ingredients-title">
+<h2 id="ingredients-title">Ingredients</h2>
+<div class="ingredient-group"><h3>Chicken &amp; marinade</h3><ul>
+<li><span>Boneless chicken thighs</span><span class="quantity" data-base="12" data-unit="count">12</span></li>
+<li><span>Sweet chilli sauce</span><span class="quantity" data-base="240">240 g</span></li>
+<li><span>Water</span><span class="quantity" data-base="100">100 g</span></li>
+<li><span>White vinegar or lemon juice</span><span class="quantity" data-base="20">20 g</span></li>
+<li><span>Fine salt</span><span class="quantity" data-base="14">14 g</span></li>
+</ul></div>
+<div class="ingredient-group"><h3>Wet coating</h3><ul>
+<li><span>Sparkling water</span><span class="quantity" data-base="100">100 g</span></li>
+<li><span>Buttermilk</span><span class="quantity" data-base="100">100 g</span></li>
+<li><span>Cornflour</span><span class="quantity" data-base="25">25 g</span></li>
+</ul></div>
+<div class="ingredient-group"><h3>Dry coating</h3><ul>
+<li><span>Plain flour</span><span class="quantity" data-base="400">400 g</span></li>
+<li><span>Potato starch (or cornflour)</span><span class="quantity" data-base="160">160 g</span></li>
+<li><span>Baking powder</span><span class="quantity" data-base="17">17 g</span></li>
+<li><span>Fine sea salt</span><span class="quantity" data-base="12">12 g</span></li>
+<li><span>MSG (optional)</span><span class="quantity" data-base="20">20 g</span></li>
+<li><span>White pepper</span><span class="quantity" data-base="20">20 g</span></li>
+<li><span>Black pepper</span><span class="quantity" data-base="5">5 g</span></li>
+<li><span>Onion powder</span><span class="quantity" data-base="5">5 g</span></li>
+<li><span>Garlic powder</span><span class="quantity" data-base="5">5 g</span></li>
+<li><span>Cayenne pepper (optional)</span><span class="quantity" data-base="5">5 g</span></li>
+</ul></div>
+<div class="ingredient-group"><h3>Sweet chilli honey</h3><ul>
+<li><span>Honey</span><span class="quantity" data-base="50">50 g</span></li>
+<li><span>Sweet chilli sauce</span><span class="quantity" data-base="50">50 g</span></li>
+<li><span>Lemon juice</span><span class="quantity" data-base="1" data-unit="tsp">1 tsp</span></li>
+<li><span>Salt</span><span class="quantity">To taste</span></li>
+</ul></div>
+<div class="ingredient-group"><h3>Frying</h3><ul><li><span>Canola or sunflower oil</span><span class="quantity">As needed</span></li></ul></div>
+</section>
+<section aria-labelledby="method-title">
+<h2 id="method-title">Method</h2>
+<ol class="steps">
+<li><strong>Prepare the chicken</strong>Unfold each thigh, cut it lengthways into two strips and lightly score both sides.</li>
+<li><strong>Marinate overnight</strong>Mix sweet chilli sauce, water, vinegar (or lemon juice) and salt. Add chicken, cover and refrigerate overnight.</li>
+<li><strong>Prepare both coatings</strong>Whisk sparkling water, buttermilk and cornflour together. In another bowl combine the dry coating ingredients.</li>
+<li><strong>Double coat</strong>Let excess marinade drip off. Toss each strip in the dry mixture (the original technique uses about 60 turns), dip into the wet mixture, then toss again in the dry mixture to build a craggy crust.</li>
+<li><strong>Fry until golden</strong>Heat neutral oil to 180°C in a suitable deep, heavy pot. Fry in small batches until golden and the thickest part of every piece reaches 75°C. Drain on a wire rack.</li>
+<li><strong>Make the dipping sauce</strong>Gently warm the honey, stir in the sweet chilli sauce and lemon juice, and season with salt. Serve with the tenders.</li>
+</ol>
+<div class="note"><strong>For the kids:</strong> Leave out the cayenne pepper and use a mild sweet chilli sauce. For less peppery tenders, reduce the white pepper to taste.</div>
+<div class="note"><strong>Watch the colour:</strong> Sweet chilli sauce contains sugar, so the coating may brown more quickly. Check the chicken with a thermometer rather than relying on colour alone.</div>
+<div class="note"><strong>No buttermilk?</strong> Mix <span data-base="95">95 g</span> milk with <span data-base="5">5 g</span> lemon juice and leave for 5–10 minutes.</div>
+</section>
+</div>
+<footer><div class="footer-row"><span>Adapted from <a href="https://fallowchefs.substack.com/p/the-ultimate-chicken-tenders">Fallow Chefs</a> · <a href="https://www.youtube.com/watch?v=FAae20DMp8E">Original video</a> · <a href="https://www.foodstandards.gov.au/consumer/prevention-of-foodborne-illness/food-safety-basics">Food safety</a></span><button type="button" onclick="window.print()">Print recipe</button></div><p>Quantities scale from 12 thighs, rounded to the nearest 0.1 g or 0.1 tsp. Oil and salt to taste are not scaled. Actual portions depend on thigh size.</p></footer>
+</main>
+<script>
+'use strict';
+const slider=document.getElementById('thigh-slider'), number=document.getElementById('thigh-number'), yieldText=document.getElementById('yield');
+const quantities=Array.from(document.querySelectorAll('[data-base]'));
+const format=value=>Number(value.toFixed(1)).toString();
+let count=12;
+function update(n, syncNumber=true){
+  count=n;
+  slider.value=String(n);
+  if(syncNumber) number.value=String(n);
+  for(const item of quantities){
+    const value=Number(item.dataset.base)*n/12;
+    const unit=item.dataset.unit||'g';
+    item.textContent=format(value)+(unit==='count'?'':' '+unit);
+  }
+  yieldText.textContent=n+' thighs · '+(n*2)+' tenders · about '+format(n/3)+' servings';
+}
+slider.addEventListener('input',()=>update(Number(slider.value)));
+number.addEventListener('input',()=>{
+  const v=number.valueAsNumber;
+  if(Number.isInteger(v)&&v>=2&&v<=20)update(v,false);
+});
+function commit(){
+  const v=number.valueAsNumber;
+  update(Number.isFinite(v)?Math.min(20,Math.max(2,Math.round(v))):count);
+}
+number.addEventListener('change',commit);
+number.addEventListener('blur',commit);
+number.addEventListener('keydown',e=>{if(e.key==='Enter'){commit();number.blur();}});
+document.getElementById('reset').addEventListener('click',()=>update(12));
+update(12);
+</script>
+</body>
+</html>

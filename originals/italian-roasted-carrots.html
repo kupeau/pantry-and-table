@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Italian roasted carrots</title>
+<style>
+:root{color-scheme:light;--ink:#302a22;--muted:#736b60;--paper:#fffdf8;--line:#e8dfd1;--orange:#ba4d20;--green:#35533a}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;color:var(--ink);background:#f5f0e7;margin:0;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:clamp(18px,5vw,42px)}
+header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}
+h1,h2,h3,p{margin:0}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2.4rem,6vw,3.9rem);line-height:1.05;letter-spacing:-.04em}
+header p{margin-top:14px;color:var(--muted)}
+h2{font-size:1.38rem;margin-bottom:13px}
+h3{font-size:1rem;margin-bottom:8px;color:var(--green)}
+.panel{background:var(--paper);padding:clamp(18px,4vw,28px);border-radius:18px;border:1px solid var(--line);margin-bottom:18px}
+.weight{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+output{font-size:2rem;font-weight:750;color:var(--orange);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--orange);cursor:pointer;margin:18px 0 8px;height:28px}
+.range-labels{display:flex;justify-content:space-between;font-size:.83rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.stat{border-top:1px solid var(--line);padding-top:11px}
+.stat small{color:var(--muted);display:block}
+.stat strong{font-size:1rem}
+button{border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);padding:8px 14px;font:inherit;cursor:pointer}
+button:hover{background:#f3ede1}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c36640;outline-offset:4px}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+ul{padding:0;list-style:none;margin:0}
+li{margin:0}
+.ingredient{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #eee6da;cursor:pointer}
+.ingredient input{width:19px;height:19px;margin:4px 0 0;accent-color:var(--green);flex:none}
+.ingredient:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.qty{font-weight:700;color:var(--orange)}
+.note{font-size:.88rem;color:var(--muted);margin-top:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.section-title h2{margin:0}
+.steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.steps li{position:relative;padding:0 0 22px 42px;counter-increment:step}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{content:counter(step);position:absolute;left:0;top:0;background:#f1e0d3;color:#823508;display:grid;place-items:center;border-radius:100%;width:28px;height:28px;font-weight:700}
+.steps h3{color:var(--ink);margin:0 0 4px}
+.steps p{color:#534a40}
+.tip{border-left:4px solid var(--green);padding:12px 16px;background:#edf1e7;border-radius:0 10px 10px 0;margin-top:18px}
+a{color:#98401e;text-underline-offset:3px}
+footer{font-size:.85rem;color:var(--muted);padding:4px}
+@media(max-width:560px){.groups{grid-template-columns:1fr;gap:18px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
+@media print{body{background:white}main{padding:0;max-width:none}.panel{break-inside:avoid;border-radius:0}button,input[type=range],.range-labels{display:none}.ingredient input{display:none}h1{font-size:30pt}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Italian roasted carrots</h1>
+<p>Orange, honey, garlic & rosemary · Parboil first for tender carrots with golden edges.</p>
+</header>
+<section class="panel" aria-labelledby="weight-label">
+<div class="weight"><h2 id="weight-label">Carrot weight</h2><output id="weight" for="amount" aria-live="polite">1 kg</output></div>
+<input id="amount" type="range" min="250" max="3000" step="250" value="1000" aria-labelledby="weight-label" aria-valuetext="1 kg">
+<div class="range-labels"><span>250 g</span><span>3 kg</span></div>
+<div class="stats"><div class="stat"><small>Serves, approximately</small><strong id="serves">4–6</strong></div><div class="stat"><small>Oven</small><strong>200°C / 180°C fan</strong></div><div class="stat"><small>Cooking</small><strong>3 min simmer + 28 min roast</strong></div></div>
+</section>
+<section class="panel">
+<div class="section-title"><h2>Ingredients</h2><button type="button" id="reset">Clear ticks</button></div>
+<div class="groups">
+<div><h3>Carrots & parboiling</h3><ul>
+<li><label class="ingredient"><input type="checkbox"><span><span class="qty" data-qty="carrots">1 kg</span> fresh carrots</span></label></li>
+<li><label class="ingredient"><input type="checkbox"><span>Peel from <span class="qty" data-qty="orange">1</span> orange(s)</span></label></li>
+<li><label class="ingredient"><input type="checkbox"><span><span class="qty" data-qty="rosemary">2</span> long rosemary stems</span></label></li>
+<li><label class="ingredient"><input type="checkbox"><span><span class="qty" data-qty="salt">1 tbsp</span> fine salt (level)</span></label></li>
+<li><label class="ingredient"><input type="checkbox"><span><span class="qty" data-qty="water">2 L</span> cold water, approximately</span></label></li>
+</ul></div>
+<div>
+<h3>Roasting</h3><ul>
+<li><label class="ingredient"><input type="checkbox"><span><span class="qty" data-qty="oil">3 tbsp</span> olive oil</span></label></li></ul>
+<h3 style="margin-top:18px">Glaze & finish</h3><ul>
+<li><label class="ingredient"><input type="checkbox"><span><span class="qty" data-qty="honey">1 tbsp</span> honey</span></label></li>
+<li><label class="ingredient"><input type="checkbox"><span>Juice of <span class="qty" data-qty="juice">½</span> orange(s), from the same fruit</span></label></li>
+<li><label class="ingredient"><input type="checkbox"><span><span class="qty" data-qty="garlic">4</span> garlic cloves, sliced</span></label></li>
+<li><label class="ingredient"><input type="checkbox"><span>Tender rosemary sprigs, reserved from above</span></label></li>
+<li><label class="ingredient"><input type="checkbox"><span>Flaky salt, a little to taste</span></label></li>
+</ul></div>
+</div>
+<p class="note">Water is approximate: use enough to cover the carrots and adjust the fine salt proportionally. Orange and rosemary amounts can be rounded to taste. Spoon measures follow the original recipe.</p>
+</section>
+<section class="panel">
+<h2>Method</h2>
+<ol class="steps">
+<li><h3>Prepare & preheat</h3><p>Heat oven to 200°C conventional or 180°C fan-forced. Peel or scrub the carrots. Cut into 8–10 cm lengths: keep thin tips whole, halve middle sections and quarter thick tops lengthways. Aim for thumb-thick pieces.</p></li>
+<li><h3>Parboil · 3 minutes</h3><p>Peel the orange in wide strips, avoiding the white pith. Separate the rosemary stalks from the tender sprigs. Place carrots, orange peel, woody rosemary stalks, fine salt and cold water in a pot. Bring to a boil, then simmer gently for 3 minutes. The carrots should be firm in the centre.</p></li>
+<li><h3>Drain & roast · 20 minutes</h3><p>Drain well and allow the surface to dry for a couple of minutes. Discard the woody stalks. Coat the carrots evenly with olive oil and arrange cut-side down on a heavy metal tray with the orange peel tucked between them. Roast for 10 minutes, turn, then roast for another 10 minutes.</p></li>
+<li><h3>Glaze · 8 minutes</h3><p>Remove the orange peel. Add honey, orange juice, thinly sliced garlic and the reserved tender rosemary. Toss once and roast for a further 8 minutes, until the thickest pieces are fork-tender.</p></li>
+<li><h3>Serve</h3><p>Finish with flaky salt. Leave uncovered until serving.</p></li>
+</ol>
+<div class="tip"><strong>Keep the roasting time the same at different weights.</strong> Cut the pieces evenly and use additional trays if needed. Leave a finger's width between pieces and avoid foil or baking paper. Check tenderness rather than relying on the clock alone.</div>
+</section>
+<section class="panel">
+<h2>Make ahead</h2>
+<p><strong>The day before:</strong> Parboil and roast for 20 minutes. Remove the peel, cool promptly, cover and refrigerate within two hours.</p>
+<p style="margin-top:12px"><strong>On the day:</strong> Reheat for 5 minutes in a hot oven, add the glaze and roast for another 8 minutes, until heated through.</p>
+<h3 style="margin-top:18px">Leftover soup</h3>
+<p>Refrigerate leftovers for up to 3 days. Soften a chopped onion in olive oil, add the carrots and stock to cover, simmer 10 minutes and blend.</p>
+</section>
+<footer><a href="https://www.youtube.com/watch?v=yqeFe9uxoKU" target="_blank" rel="noopener">Original recipe video · Aldo Bellini</a></footer>
+</main>
+<script>
+const slider=document.getElementById('amount');
+const fractions=['','⅛','¼','⅜','½','⅝','¾','⅞'];
+function fraction(n){
+  const eighths=Math.round(n*8);
+  if(Math.abs(n-eighths/8)>1e-8) return Number(n.toFixed(2)).toString();
+  const whole=Math.floor(eighths/8), part=fractions[eighths%8];
+  return (whole ? String(whole)+(part?' ':''):'')+part || '0';
+}
+function weight(g){return g<1000 ? g+' g':Number((g/1000).toFixed(3))+' kg'}
+function spoon(n){return fraction(n)+' tbsp'}
+function scaled(g){
+ const f=g/1000;
+ return {carrots:weight(g),orange:fraction(f),rosemary:fraction(2*f),salt:spoon(f),
+ water:f*2<1?Math.round(f*2000)+' mL':Number((2*f).toFixed(2))+' L',
+ oil:spoon(3*f),honey:spoon(f),juice:fraction(f/2),garlic:fraction(4*f)};
+}
+function update(){
+ const g=Number(slider.value), f=g/1000, values=scaled(g);
+ document.getElementById('weight').textContent=weight(g);
+ slider.setAttribute('aria-valuetext',weight(g));
+ const low=Math.max(1,Math.round(4*f)), high=Math.max(low,Math.round(6*f));
+ document.getElementById('serves').textContent=low===high?String(low):low+'–'+high;
+ document.querySelectorAll('[data-qty]').forEach(el=>el.textContent=values[el.dataset.qty]);
+}
+slider.addEventListener('input',update);
+document.getElementById('reset').addEventListener('click',()=>document.querySelectorAll('.ingredient input').forEach(el=>el.checked=false));
+update();
+</script>
+</body>
+</html>

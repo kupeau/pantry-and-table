@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf6ed">
+<title>Mayak Eggs — Korean Soy-Marinated Eggs</title>
+<style>
+:root{color-scheme:light;--paper:#fbf6ed;--ink:#292d25;--muted:#66675b;--green:#38543c;--line:#e3d9c9;--card:#fffdf8;--accent:#a44b30}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:920px;margin:auto;padding:32px 24px 48px}header{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:22px}h1,h2{font-family:Georgia,serif;line-height:1.15;margin:0}h1{font-size:clamp(36px,6vw,56px);letter-spacing:-1.5px}h2{font-size:25px}p{margin:10px 0 0}.subtitle{color:var(--muted)}.korean{font-size:16px;color:var(--accent);letter-spacing:1px;margin-bottom:8px;font-weight:650}.controls{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:20px 22px;margin-bottom:22px}.control-top{display:flex;justify-content:space-between;align-items:center;gap:12px}.control-top label{font-weight:700}.count{font-size:34px;font-family:Georgia,serif;color:var(--green);font-variant-numeric:tabular-nums}.count small{font:15px system-ui;color:var(--muted)}input[type=range]{width:100%;accent-color:var(--green);height:30px;margin:10px 0 0;cursor:pointer}.ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:start}.panel{padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card)}h3{font-size:13px;letter-spacing:1px;text-transform:uppercase;color:var(--green);margin:22px 0 8px}ul{list-style:none;margin:0;padding:0}.ingredient{border-bottom:1px solid var(--line);padding:9px 0}.ingredient:last-child{border-bottom:0}.ingredient label{display:flex;gap:10px;align-items:baseline;cursor:pointer}.ingredient input{accent-color:var(--green);margin:0;flex-shrink:0}.amount{margin-left:auto;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}.ingredient:has(input:checked){color:var(--muted);text-decoration:line-through}ol{padding-left:24px;margin:18px 0 0}ol li{padding-left:4px;margin-bottom:14px}ol li::marker{color:var(--green);font-weight:700}.note{font-size:14px;color:var(--muted)}.serving{border-left:3px solid var(--accent);padding:2px 0 2px 14px;margin-top:20px}.serving p{margin:4px 0}button{font:inherit;border:1px solid var(--line);background:transparent;border-radius:9px;padding:8px 14px;cursor:pointer;color:var(--green);font-weight:600}button:hover{background:#f2ebdf}button:focus-visible,input:focus-visible{outline:3px solid #bc8754;outline-offset:3px}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}a{color:var(--green)}footer{font-size:13px;color:var(--muted);margin-top:24px}@media(max-width:650px){main{padding:22px 15px 32px}.layout{grid-template-columns:1fr}.panel{padding:18px}.controls{padding:16px}}@media print{body{background:white}main{padding:0;max-width:none}.layout{grid-template-columns:1fr 1.2fr;gap:16px}.panel,.controls{border-color:#ccc;break-inside:avoid}.controls input,.ticks,.tools,footer{display:none}.controls{padding:8px 0;border:0}.ingredient input{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="korean" lang="ko">마약계란</div><h1>Mayak eggs</h1><p class="subtitle">Korean soy-marinated eggs · white sugar instead of corn syrup</p></header>
+<section class="controls" aria-label="Recipe quantities">
+<div class="control-top"><label for="eggCount">How many eggs?</label><output class="count" for="eggCount" aria-live="polite"><span id="count">3</span> <small>eggs</small></output></div>
+<input type="range" id="eggCount" min="2" max="10" step="1" value="3">
+<div class="ticks" aria-hidden="true"><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span></div>
+</section>
+<div class="layout">
+<section class="panel" aria-labelledby="ingredients"><h2 id="ingredients">Ingredients</h2>
+<h3>Marinade</h3><ul id="marinade"></ul>
+<h3>Eggs &amp; cooking water</h3>
+<ul id="cooking"></ul>
+<p class="note">Salt and vinegar are for the cooking water, not the marinade. Adjust the water to cover the eggs.</p>
+<div class="tools"><button id="reset" type="button">Clear checklist</button><button type="button" onclick="window.print()">Print recipe</button></div>
+</section>
+<section class="panel" aria-labelledby="method"><h2 id="method">Method</h2>
+<ol>
+<li>Take the eggs out of the fridge about 1 hour before cooking.</li>
+<li>Dissolve the sugar in some of the measured warm water. Let it cool, then add the remaining water, soy sauce, sesame seeds and finely chopped garlic, onion, spring onion and chillies. Remove the chilli seeds for a milder marinade.</li>
+<li>Bring enough water to cover the eggs to a gentle simmer (about 95°C). Add the vinegar and salt. If you have an egg piercer, you can optionally make a tiny hole in the broad end of each egg.</li>
+<li>Lower the eggs into the water gently. Cook for <strong>7 minutes</strong>, rolling them gently during the first minute. Cooking time may vary with egg size and starting temperature.</li>
+<li>Transfer immediately to ice water for at least 5 minutes, then carefully peel.</li>
+<li>Place the eggs in a small container and pour over the marinade. Refrigerate for <strong>12–24 hours</strong> for a fuller flavour. One hour gives a milder result. Turn the eggs occasionally if the marinade does not fully cover them.</li>
+</ol>
+<div class="serving"><strong>To serve</strong><p>Warm rice, halved eggs, a spoonful of marinade and a few drops of sesame oil.</p></div>
+<p class="note">Use less chilli for a family-friendly version. Keep the eggs refrigerated.</p>
+</section>
+</div>
+<footer>Adapted from the <a href="https://www.youtube.com/watch?v=-BdOgaQftes" target="_blank" rel="noopener noreferrer">original video recipe</a>.</footer>
+<noscript>Please enable JavaScript to use the ingredient calculator.</noscript>
+</main>
+<script>
+"use strict";
+const base = [
+ ["Soy sauce",150],["Water",200],["White sugar",100],
+ ["Garlic",35],["Sesame seeds",10],["Onion",100],
+ ["Spring onion",50],["Green chilli",40],["Red chilli",40]
+];
+const slider=document.getElementById("eggCount");
+const format=n=>Number((Math.round(n*10)/10).toFixed(1)).toString();
+const marinade=base.map(([name,grams])=>({name,amount:n=>format(grams*n/10)+" g"}));
+const cooking=[
+ {name:"Eggs",amount:n=>String(n)},
+ {name:"Vinegar",amount:()=> "15 g"},
+ {name:"Salt",amount:()=> "15 g"},
+ {name:"Water",amount:()=> "To cover"}
+];
+function build(listId,items){
+ const list=document.getElementById(listId);
+ return items.map(item=>{
+  const li=document.createElement("li");li.className="ingredient";
+  const label=document.createElement("label");
+  const check=document.createElement("input");check.type="checkbox";
+  const name=document.createElement("span");name.textContent=item.name;
+  const amount=document.createElement("span");amount.className="amount";
+  label.append(check,name,amount);li.append(label);list.append(li);
+  return {amount,calculate:item.amount,check};
+ });
+}
+const rows=[...build("marinade",marinade),...build("cooking",cooking)];
+function update(){
+ const n=Number(slider.value);
+ document.getElementById("count").textContent=n;
+ slider.setAttribute("aria-valuetext",n+" eggs");
+ rows.forEach(row=>{row.amount.textContent=row.calculate(n)});
+}
+slider.addEventListener("input",update);
+document.getElementById("reset").addEventListener("click",()=>rows.forEach(row=>{row.check.checked=false}));
+update();
+</script>
+</body>
+</html>
